@@ -1,3 +1,5 @@
+import { Suspense } from "react"
+import { OrganizationSwitcher, Show, SignInButton, SignUpButton, UserButton } from "@clerk/nextjs"
 import { ArrowRightIcon } from "lucide-react"
 
 import { ModeToggle } from "@/components/mode-toggle"
@@ -15,7 +17,23 @@ export default function Home() {
     <div className="flex flex-1 flex-col">
       <header className="flex items-center justify-between px-6 py-4">
         <span className="font-semibold">Resonance</span>
-        <ModeToggle />
+        <div className="flex items-center gap-2">
+          <Suspense>
+            <Show when="signed-out">
+              <SignInButton>
+                <Button variant="ghost">Sign in</Button>
+              </SignInButton>
+              <SignUpButton>
+                <Button>Sign up</Button>
+              </SignUpButton>
+            </Show>
+            <Show when="signed-in">
+              <UserButton />
+              <OrganizationSwitcher />
+            </Show>
+          </Suspense>
+          <ModeToggle />
+        </div>
       </header>
       <main className="flex flex-1 items-center justify-center px-6 py-12">
         <Card className="w-full max-w-md">
