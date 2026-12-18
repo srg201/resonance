@@ -26,7 +26,6 @@ import {
   type NavItem,
 } from "@/features/dashboard/constants/navigation";
 import { Skeleton } from "@/components/ui/skeleton";
-import { Separator } from "@/components/ui/separator";
 
 interface NavSectionProps {
   label?: string;

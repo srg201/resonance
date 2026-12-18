@@ -1,4 +1,3 @@
-import Link from "next/link"
 import { quickActions } from "../data/quick-actions"
 import QuickActionCard from "./quick-action-card"
 
