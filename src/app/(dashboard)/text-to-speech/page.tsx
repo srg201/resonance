@@ -1,4 +1,4 @@
-import TextToSpeechView from "@/features/text-to-speech/data/views/text-to-speech-view";
+import TextToSpeechView from "@/features/text-to-speech/views/text-to-speech-view";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
